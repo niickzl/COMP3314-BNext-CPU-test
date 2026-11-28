@@ -1,3 +1,12 @@
+# COMP3314 BNext CPU Ablation Project
+
+> **Project notice:** This repository is a forked and updated version of the
+> original [BNext repository](https://github.com/hpi-xnor/BNext), adapted for a
+> COMP3314 course project. The added CPU ablation experiment, documentation, and
+> retained results were developed with AI assistance and are separate from the
+> original authors' work. The original model, license, and attribution remain
+> in place.
+
 # Join The High Accuracy Club on ImageNet With A Binary Neural Network Ticket
 
 This is the official code of the paper [Guo, N., Bethge, J., Meinel, C. and Yang, H., 2022. Join the High Accuracy Club on ImageNet with A Binary Neural Network Ticket. arXiv preprint arXiv:2211.12933.](https://arxiv.org/abs/2211.12933).
@@ -19,42 +28,6 @@ sudo pip install -r requirements.txt
 ```
 
 This will install all the packages listed in the requirements.txt file.
-
-### Small CPU ablation for the group project
-
-`src/cpu_ablation.py` is an additional experiment, separate from the original training script. It uses the repository's original BNext-Tiny model to compare ELM-Attention **on** and **off**, with information recoupling enabled in both cases. This is inspired by the module ablation in Table 5 of Guo et al., *Towards Optimization-Friendly Binary Neural Network* (TMLR, 2023).
-
-To compare information recoupling **on** and **off** while keeping ELM-Attention enabled, add `--ablation info-recoupling`. For the same settings as the retained 20-epoch result, run from `src`:
-
-```
-python cpu_ablation.py --ablation info-recoupling --seed 42 --train-size 2000 --val-size 1000 --test-size 1000 --epochs 20 --batch-size 16 --threads 4
-```
-
-This trains both variants from scratch and can take around an hour on CPU. It does not use or overwrite the retained result. Both variants use the same seeded subsets and data order, though their initial parameters need not match. In Table 5, with ELM-Attention enabled, the paper reports 64.61% top-1 without information recoupling and 65.02% with it on ImageNet; this CIFAR-10 experiment is not directly comparable. Repeated seeds are needed to assess variation.
-
-For the CPU experiment, install its dependencies in a Python environment. The original `requirements.txt` targets a Linux/CUDA setup and is not needed for this experiment:
-
-```
-python -m pip install torch torchvision timm einops torchinfo
-```
-
-From `src`, run:
-
-```
-python cpu_ablation.py --seed 42
-python cpu_ablation.py --seed 43
-python cpu_ablation.py --seed 44
-```
-
-The first run downloads CIFAR-10 if it is not already available. Each run saves a uniquely named JSON file in `src/results/`, containing the configuration, subset indices, library versions, epoch metrics, test accuracy, and elapsed time. The script runs entirely on CPU. Use `python cpu_ablation.py --help` to adjust the data sizes, epochs, batch size, or CPU threads. Existing results are never overwritten.
-
-Each seed uses 300 class-balanced training images, 100 separate class-balanced validation images from the training set, and 200 class-balanced images from the official test set. Within each seed, the two models use the same subsets and training data order and augmentations, with the same seed. Different architectures do not necessarily receive identical initial values. Both train from scratch for three epochs with cross-entropy, AdamW, the original five-epoch warmup schedule, random crop and horizontal flip. Information recoupling remains enabled; no teacher or distillation is used. Because the run is shorter than the five-epoch warmup, it never reaches the schedule's full learning rate.
-
-Retained CPU result ([JSON](./src/results/cpu_ablation_20261113_194110_279892.json)): seed 42, 2,000 training images, 1,000 validation images, 1,000 test images, and 20 epochs. Final test accuracy was 58.1% (581/1,000) with ELM-Attention and 50.1% (501/1,000) without it. This single exploratory run is insufficient to establish which design is better; repeat it with other seeds.
-
-This is a **paper-inspired small-scale ablation**, not a direct reproduction of Table 5: that table uses ImageNet and a substantially different training setup, whereas this experiment uses CIFAR-10 subsets. Table 5 reports 64.91% top-1 for information recoupling without ELM-Attention and 65.02% with both on ImageNet; these numbers are not directly comparable to our CIFAR-10 results. The small subsets, shorter training, and single retained seed limit conclusions; different seeds also select different subsets. Report all runs, not just the best, and avoid claiming that this experiment confirms or refutes the paper.
-
-The original model and training code are from the authors' [BNext repository](https://github.com/hpi-xnor/BNext); `src/cpu_ablation.py` and the CPU experiment documentation and results are additions for this experiment. Keep this distinction and the original license when publishing your project, and identify any results produced by your group separately from the paper's results.
 
 
 ## 3.Pretrained Models and Comparison With Existing Designs
