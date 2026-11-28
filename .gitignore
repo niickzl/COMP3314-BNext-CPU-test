@@ -1,0 +1,41 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.ipynb_checkpoints/
+
+# Virtual environments and local configuration
+.venv/
+venv/
+env/
+.env
+.env.*
+
+# Downloaded datasets and interrupted downloads
+/src/datasets/
+*.part
+*.incomplete
+
+# Training outputs and model checkpoints
+/log/
+/src/log/
+/src/models/
+/runs/
+/wandb/
+*.pth
+*.pth.tar
+*.pt
+*.ckpt
+*.log
+
+# Editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
