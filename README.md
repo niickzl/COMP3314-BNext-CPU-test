@@ -9,10 +9,14 @@
 
 ## COMP3314 CPU Ablation Experiment
 
-`src/cpu_ablation.py` is an AI-assisted addition for this project. It uses the
-original BNext-Tiny model to compare ELM-Attention on and off while information
-recoupling remains enabled. It provides a small, reproducible CIFAR-10
-experiment that runs on CPU rather than reproducing the paper's ImageNet setup.
+`src/cpu_ablation.py` is an AI-assisted addition for this project. It supports
+two independent BNext-Tiny comparisons:
+
+1. ELM-Attention on versus off, with information recoupling enabled.
+2. Information recoupling on versus off, with ELM-Attention enabled.
+
+Both are small, reproducible CIFAR-10 CPU experiments rather than reproductions
+of the paper's ImageNet setup.
 
 Install the CPU experiment dependencies with:
 
@@ -39,8 +43,12 @@ Each run downloads CIFAR-10 when needed and writes a timestamped JSON file to
 configuration, subset indices, library versions, epoch metrics, test results,
 and elapsed time. Retained results:
 
-- [ELM-Attention 20-epoch exploratory run](./src/results/cpu_ablation_20261113_194110_279892.json)
-- [Additional ablation run](./src/results/cpu_ablation_20261115_145317_713768.json)
+- [ELM-Attention ablation](./src/results/cpu_ablation_20261113_194110_279892.json):
+  58.1% with ELM-Attention and 50.1% without it, with information recoupling
+  enabled in both variants.
+- [Information-recoupling ablation](./src/results/cpu_ablation_20261115_145317_713768.json):
+  58.1% with information recoupling and 59.8% without it, with ELM-Attention
+  enabled in both variants.
 
 This experiment is paper-inspired, not a direct reproduction of the published
 ImageNet table. Its small subsets, short runs, and limited seeds are not
