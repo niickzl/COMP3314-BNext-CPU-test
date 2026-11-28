@@ -7,7 +7,47 @@
 > original authors' work. The original model, license, and attribution remain
 > in place.
 
-# Join The High Accuracy Club on ImageNet With A Binary Neural Network Ticket
+## COMP3314 CPU Ablation Experiment
+
+`src/cpu_ablation.py` is an AI-assisted addition for this project. It uses the
+original BNext-Tiny model to compare ELM-Attention on and off while information
+recoupling remains enabled. It provides a small, reproducible CIFAR-10
+experiment that runs on CPU rather than reproducing the paper's ImageNet setup.
+
+Install the CPU experiment dependencies with:
+
+```bash
+python -m pip install torch torchvision timm einops torchinfo
+```
+
+Run the default experiment from `src`:
+
+```bash
+python cpu_ablation.py --seed 42
+```
+
+To compare information recoupling instead:
+
+```bash
+python cpu_ablation.py --ablation info-recoupling --seed 42 \
+  --train-size 2000 --val-size 1000 --test-size 1000 \
+  --epochs 20 --batch-size 16 --threads 4
+```
+
+Each run downloads CIFAR-10 when needed and writes a timestamped JSON file to
+`src/results/` without overwriting earlier results. The files contain the
+configuration, subset indices, library versions, epoch metrics, test results,
+and elapsed time. Retained results:
+
+- [ELM-Attention 20-epoch exploratory run](./src/results/cpu_ablation_20261113_194110_279892.json)
+- [Additional ablation run](./src/results/cpu_ablation_20261115_145317_713768.json)
+
+This experiment is paper-inspired, not a direct reproduction of the published
+ImageNet table. Its small subsets, short runs, and limited seeds are not
+sufficient to establish which architecture is better. Report repeated seeds
+and keep these course-project results separate from the authors' findings.
+
+## Original Project: Join The High Accuracy Club on ImageNet With A Binary Neural Network Ticket
 
 This is the official code of the paper [Guo, N., Bethge, J., Meinel, C. and Yang, H., 2022. Join the High Accuracy Club on ImageNet with A Binary Neural Network Ticket. arXiv preprint arXiv:2211.12933.](https://arxiv.org/abs/2211.12933).
 ### 1.Introduction
